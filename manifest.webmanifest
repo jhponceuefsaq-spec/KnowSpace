@@ -1,0 +1,59 @@
+{
+  "name": "KnowSpace — Tu App Personal de Estudio",
+  "short_name": "KnowSpace",
+  "description": "Apuntes con Gemini Vision, Studio de 8 formatos, Camino estilo Duolingo, Quizzes multi-tipo, Juegos, Audio-Chisme y Tutor Gemini.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e101a",
+  "theme_color": "#5b4cff",
+  "orientation": "any",
+  "lang": "es",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nuevo apunte",
+      "short_name": "Crear",
+      "url": "./?view=create",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Studio (8 formatos)",
+      "short_name": "Studio",
+      "url": "./?view=studio",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Tutor Gemini Chat",
+      "short_name": "Chat IA",
+      "url": "./?view=chat",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

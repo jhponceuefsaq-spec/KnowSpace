@@ -1,0 +1,96 @@
+name: Build & Publish KnowSpace Android App (.apk)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "android-apk-build"
+  cancel-in-progress: true
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java 21 (required by Capacitor Android Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Capacitor dependencies & prepare web bundle
+        working-directory: mobile-app
+        env:
+          APP_VERSION: "1.0.${{ github.run_number }}"
+          GITHUB_REPOSITORY: "${{ github.repository }}"
+        run: |
+          npm install --no-audit --no-fund
+          npm run prepare:www
+          npx cap add android
+          npx cap sync android
+
+      - name: Apply KnowSpace version & app icon to Android project
+        working-directory: mobile-app
+        env:
+          RUN_NUM: "${{ github.run_number }}"
+          APP_VERSION: "1.0.${{ github.run_number }}"
+        run: |
+          # Stamp Android versionCode and versionName so Android detects updates cleanly
+          sed -i "s/versionCode [0-9]*/versionCode ${RUN_NUM}/" android/app/build.gradle
+          sed -i "s/versionName \"[^\"]*\"/versionName \"${APP_VERSION}\"/" android/app/build.gradle
+
+          # Replace default Capacitor icons with KnowSpace PNG icon across all densities
+          for dir in android/app/src/main/res/mipmap-*; do
+            if [ -d "$dir" ]; then
+              [ -f "$dir/ic_launcher.png" ] && cp ../icons/icon-512.png "$dir/ic_launcher.png"
+              [ -f "$dir/ic_launcher_round.png" ] && cp ../icons/icon-512.png "$dir/ic_launcher_round.png"
+              [ -f "$dir/ic_launcher_foreground.png" ] && cp ../icons/icon-maskable.png "$dir/ic_launcher_foreground.png"
+            fi
+          done
+
+      - name: Compile Android APK with Gradle
+        working-directory: mobile-app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../KnowSpace-Android.apk
+          cp app/build/outputs/apk/debug/app-debug.apk "../../KnowSpace-v1.0.${{ github.run_number }}.apk"
+
+      - name: Upload APK build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KnowSpace-Android-APK
+          path: KnowSpace-Android.apk
+
+      - name: Publish GitHub Release with downloadable APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "v1.0.${{ github.run_number }}"
+          name: "KnowSpace App v1.0.${{ github.run_number }}"
+          body: |
+            ## 📱 KnowSpace App para Android (v1.0.${{ github.run_number }})
+
+            Descarga **`KnowSpace-Android.apk`** directamente en tu teléfono Android y tócalo para instalar o actualizar la aplicación.
+
+            - Si Android pregunta por *"orígenes desconocidos"*, permite la instalación desde tu navegador/archivos.
+            - La app revisa automáticamente esta página de Releases y te avisa cuando haya una nueva actualización disponible.
+            - También puedes abrir la versión web desde cualquier dispositivo en: `https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/`
+          files: |
+            KnowSpace-Android.apk
+            KnowSpace-v1.0.${{ github.run_number }}.apk
+          make_latest: true

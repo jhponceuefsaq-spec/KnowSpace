@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KnowSpace — Tu App Personal de Estudio</title>
+  <meta name="description" content="App personal de estudio con apuntes, Gemini Vision, Studio de 8 formatos, Camino estilo Duolingo, Quizzes, Juegos y Audio-Chisme." />
+  <meta name="theme-color" content="#5b4cff" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KnowSpace" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-header">
+        <a href="#" class="brand" data-nav="feed">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="8" fill="url(#ks-grad)" />
+              <path d="M8 9.5C8 8.67 8.67 8 9.5 8H13.5C15.16 8 16.5 9.34 16.5 11V20.5C16.5 19.67 15.83 19 15 19H9.5C8.67 19 8 18.33 8 17.5V9.5Z" fill="#fff" fill-opacity="0.95"/>
+              <path d="M20 9.5C20 8.67 19.33 8 18.5 8H14.5C12.84 8 11.5 9.34 11.5 11V20.5C11.5 19.67 12.17 19 13 19H18.5C19.33 19 20 18.33 20 17.5V9.5Z" fill="#fff" fill-opacity="0.65"/>
+              <defs>
+                <linearGradient id="ks-grad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6C5CE7" />
+                  <stop offset="1" stop-color="#3B82F6" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">KnowSpace</span>
+            <span class="brand-tag">Estudio personal</span>
+          </div>
+        </a>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Cerrar menú">✕</button>
+      </div>
+
+      <button class="btn btn-primary btn-block create-cta" id="sidebarCreateBtn">
+        <span class="btn-icon">＋</span>
+        <span>Nuevo apunte</span>
+      </button>
+
+      <nav class="nav-section">
+        <p class="nav-label">Principal</p>
+        <button class="nav-item active" data-nav="feed">
+          <span class="nav-icon">📚</span>
+          <span>Feed de apuntes</span>
+          <span class="nav-badge" id="navNotesCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="favorites">
+          <span class="nav-icon">⭐</span>
+          <span>Favoritos</span>
+          <span class="nav-badge" id="navFavCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="create">
+          <span class="nav-icon">✍️</span>
+          <span>Crear / Subir apunte</span>
+        </button>
+      </nav>
+
+      <nav class="nav-section">
+        <p class="nav-label">Herramientas de estudio</p>
+        <button class="nav-item" data-nav="study" data-study-tab="studio">
+          <span class="nav-icon">✨</span>
+          <span>Studio (8 formatos)</span>
+          <span class="nav-badge" style="background:var(--primary-soft);color:var(--primary);">Nuevo</span>
+        </button>
+        <button class="nav-item" data-nav="chat">
+          <span class="nav-icon">💬</span>
+          <span>Tutor Gemini Chat</span>
+          <span class="nav-badge" style="background:var(--primary-soft);color:var(--primary);">IA</span>
+        </button>
+        <button class="nav-item" data-nav="study" data-study-tab="path">
+          <span class="nav-icon">🗺️</span>
+          <span>Camino (Duolingo)</span>
+        </button>
+        <button class="nav-item" data-nav="study" data-study-tab="quizzes">
+          <span class="nav-icon">📝</span>
+          <span>Quizzes</span>
+          <span class="nav-badge" id="navQuizzesCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="study" data-study-tab="games">
+          <span class="nav-icon">🎮</span>
+          <span>Juegos</span>
+        </button>
+        <button class="nav-item" data-nav="study" data-study-tab="audio">
+          <span class="nav-icon">🎧</span>
+          <span>Audio-Chisme</span>
+        </button>
+        <button class="nav-item" data-nav="study" data-study-tab="flashcards">
+          <span class="nav-icon">🃏</span>
+          <span>Flashcards</span>
+          <span class="nav-badge" id="navDecksCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="study" data-study-tab="pomodoro">
+          <span class="nav-icon">⏱️</span>
+          <span>Pomodoro</span>
+          <span class="nav-pill-live hidden" id="sidebarPomodoroPill">25:00</span>
+        </button>
+      </nav>
+
+      <div class="nav-section sidebar-folders-wrap">
+        <div class="nav-label-row">
+          <p class="nav-label">Mis carpetas</p>
+          <button class="text-icon-btn" id="addFolderQuickBtn" title="Nueva carpeta">＋</button>
+        </div>
+        <div class="folder-list" id="sidebarFolders"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-actions three-col">
+          <button class="btn btn-ghost btn-sm" id="aiSettingsModalBtn" title="Motor IA opcional">
+            <span>✨</span> <span id="aiStatusShort">IA</span>
+          </button>
+          <button class="btn btn-ghost btn-sm" id="backupModalBtn" title="Copia de seguridad">
+            <span>💾</span>
+          </button>
+          <button class="btn btn-ghost btn-sm" id="themeToggleBtn" title="Cambiar tema">
+            <span id="themeToggleIcon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Abrir menú">☰</button>
+          <div class="global-search" id="globalSearchBox">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="globalSearchInput"
+              placeholder="Buscar apuntes, materias, temas o etiquetas... (pulsa /)"
+              autocomplete="off"
+            />
+            <button class="search-clear hidden" id="clearSearchBtn" aria-label="Limpiar búsqueda">✕</button>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="mini-timer-chip hidden" id="topbarTimerChip" title="Ir al Pomodoro">
+            <span class="pulse-dot"></span>
+            <span id="topbarTimerText">25:00</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="installAppBtn" title="Instalar KnowSpace como App">
+            <span>📲</span> <span class="hide-xs">Instalar App</span>
+          </button>
+          <button class="btn btn-primary btn-sm topbar-create-btn" id="topbarCreateBtn">
+            <span>＋</span> <span class="hide-xs">Subir apunte</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Views -->
+      <main class="content-area" id="contentArea">
+        <!-- IN-APP AUTOMATIC UPDATE BANNER (GitHub Releases APK) -->
+        <div class="app-update-banner hidden" id="appUpdateBanner">
+          <div>
+            <strong id="appUpdateTitle">🚀 Nueva versión de KnowSpace disponible</strong>
+            <span class="muted-xs" id="appUpdateDesc">Descarga la última versión para obtener todas las mejoras.</span>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <a id="appUpdateDownloadLink" href="descargar.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">⬇ Actualizar App</a>
+            <button type="button" class="icon-btn" id="dismissUpdateBannerBtn" aria-label="Cerrar aviso">✕</button>
+          </div>
+        </div>
+
+        <!-- VIEW 1: FEED & SEARCH -->
+        <section class="view active" id="view-feed">
+          <div class="view-hero">
+            <div>
+              <h1 id="feedHeading">Tu biblioteca de apuntes</h1>
+              <p class="subtitle" id="feedSubheading">Explora, filtra y repasa todos tus resúmenes en un solo lugar.</p>
+            </div>
+            <div class="hero-stats" id="heroStats"></div>
+          </div>
+
+          <!-- Subject Filter Pills -->
+          <div class="filter-bar">
+            <div class="subject-chips" id="subjectChips"></div>
+            <button class="chip chip-add" id="addSubjectQuickBtn" title="Añadir nueva materia">＋ Materia</button>
+          </div>
+
+          <!-- Secondary Controls -->
+          <div class="toolbar-row">
+            <div class="toolbar-left">
+              <span class="results-count" id="resultsCount">0 apuntes</span>
+              <span class="active-filter-badge hidden" id="activeFolderBadge">
+                <span id="activeFolderName"></span>
+                <button id="clearFolderFilterBtn" aria-label="Quitar filtro de carpeta">✕</button>
+              </span>
+            </div>
+            <div class="toolbar-right">
+              <label class="toggle-chip">
+                <input type="checkbox" id="filterAttachmentsOnly" />
+                <span>📎 Con archivos</span>
+              </label>
+              <select id="sortNotesSelect" class="select-sm" aria-label="Ordenar apuntes">
+                <option value="updated-desc">Más recientes</option>
+                <option value="title-asc">Título (A-Z)</option>
+                <option value="length-desc">Más extensos</option>
+                <option value="fav-first">Favoritos primero</option>
+              </select>
+              <div class="view-switcher" role="group" aria-label="Vista">
+                <button class="view-switch-btn active" data-layout="grid" title="Vista cuadrícula">▦</button>
+                <button class="view-switch-btn" data-layout="list" title="Vista lista">☰</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notes Grid -->
+          <div class="notes-grid" id="notesGrid"></div>
+
+          <!-- Empty State -->
+          <div class="empty-state hidden" id="notesEmptyState">
+            <div class="empty-icon">📖</div>
+            <h3 id="emptyStateTitle">No se encontraron apuntes</h3>
+            <p id="emptyStateDesc">Prueba cambiando los filtros o crea tu primer apunte personal.</p>
+            <div class="empty-actions">
+              <button class="btn btn-secondary" id="resetFiltersBtn">Limpiar filtros</button>
+              <button class="btn btn-primary" id="emptyCreateBtn">＋ Crear apunte</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: CREATE / UPLOAD NOTE -->
+        <section class="view" id="view-create">
+          <div class="view-header-row">
+            <div>
+              <h1 id="editorPageTitle">Crear o subir un apunte</h1>
+              <p class="subtitle">Redacta en Markdown o sube imágenes/PDFs para analizarlas, transcribirlas y destacar lo más importante.</p>
+            </div>
+            <div class="editor-top-actions">
+              <button class="btn btn-ghost" id="cancelEditBtn">Cancelar</button>
+              <button class="btn btn-primary" id="saveNoteBtn">💾 Guardar apunte</button>
+            </div>
+          </div>
+
+          <form id="noteForm" class="editor-layout" novalidate>
+            <input type="hidden" id="editingNoteId" value="" />
+
+            <!-- NOTEBOOKLM-STYLE SOURCE IMPORTER HUB (Image 2) -->
+            <div class="card source-hub-card">
+              <div class="source-search-shell">
+                <input
+                  type="text"
+                  id="webResearchInput"
+                  placeholder="Buscar nuevas fuentes en la Web (ej. Fotosíntesis, Guerra Fría, Integrales...)"
+                  autocomplete="off"
+                />
+                <div class="source-search-controls">
+                  <div class="source-select-group">
+                    <select id="webResearchScope" class="source-pill-select" title="Fuente de búsqueda">
+                      <option value="web">🌐 Web</option>
+                      <option value="wikipedia">📚 Wikipedia</option>
+                      <option value="academic">🎓 Académico</option>
+                    </select>
+                    <select id="webResearchMode" class="source-pill-select" title="Profundidad">
+                      <option value="fast">✨ Fast Research</option>
+                      <option value="deep">🔬 Deep Research</option>
+                    </select>
+                  </div>
+                  <button type="button" class="source-go-btn" id="webResearchGoBtn" title="Investigar y generar apuntes">→</button>
+                </div>
+              </div>
+
+              <div class="source-pills-grid">
+                <button type="button" class="source-pill-btn" id="srcUploadBtn">
+                  <span class="sp-ic">📤</span> Subir archivos
+                </button>
+                <button type="button" class="source-pill-btn" id="srcWebUrlBtn">
+                  <span class="sp-ic">🔗</span><span class="sp-yt">▶</span> Sitios web / YouTube
+                </button>
+                <button type="button" class="source-pill-btn" id="srcBookBtn">
+                  <span class="sp-ic">📖</span> Libros de texto
+                </button>
+                <button type="button" class="source-pill-btn" id="srcPasteBtn">
+                  <span class="sp-ic">📋</span> Texto copiado
+                </button>
+                <button type="button" class="source-pill-btn" id="srcDriveBtn">
+                  <span class="sp-ic">☁️</span> Drive / Enlace
+                </button>
+              </div>
+              <div class="muted-xs hidden" id="sourceHubStatus" style="margin-top:10px; text-align:center;"></div>
+            </div>
+
+            <!-- Metadata Card -->
+            <div class="card editor-meta-card">
+              <div class="form-grid">
+                <div class="form-group span-2">
+                  <label for="noteTitleInput">Título del apunte *</label>
+                  <input type="text" id="noteTitleInput" placeholder="Ej. Resumen de Mitosis y Meiosis" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="noteSubjectSelect">Materia *</label>
+                  <div class="input-with-btn">
+                    <select id="noteSubjectSelect" required></select>
+                    <button type="button" class="btn btn-secondary btn-icon-only" id="inlineAddSubjectBtn" title="Crear materia">＋</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="noteFolderSelect">Carpeta</label>
+                  <div class="input-with-btn">
+                    <select id="noteFolderSelect"></select>
+                    <button type="button" class="btn btn-secondary btn-icon-only" id="inlineAddFolderBtn" title="Crear carpeta">＋</button>
+                  </div>
+                </div>
+
+                <div class="form-group span-2">
+                  <label for="noteSummaryInput">Resumen breve (se muestra en el feed)</label>
+                  <input type="text" id="noteSummaryInput" placeholder="Idea principal o temas que cubre este apunte..." />
+                </div>
+
+                <div class="form-group">
+                  <label for="noteTagsInput">Etiquetas (separadas por coma)</label>
+                  <input type="text" id="noteTagsInput" placeholder="examen, tema 3, fórmulas" />
+                </div>
+
+                <div class="form-group">
+                  <label>Color de portada</label>
+                  <div class="color-picker-row" id="coverColorPicker"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- File Upload & Image Smart Gemini Vision Zone -->
+            <div class="card upload-card">
+              <div class="card-header-inline upload-header-flex">
+                <div>
+                  <h3>📸 Subir imágenes, PDFs o texto (Transcripción con Gemini Vision)</h3>
+                  <p class="muted-sm">Sube fotos de tus cuadernos, pizarras o diapositivas para que <strong>Gemini Vision</strong> transcriba el texto con precisión, saque lo más importante y añada contexto clave.</p>
+                </div>
+                <label class="toggle-chip ocr-auto-toggle">
+                  <input type="checkbox" id="autoAnalyzeImagesToggle" checked />
+                  <span>✨ Auto-transcribir con Gemini al subir</span>
+                </label>
+              </div>
+
+              <!-- Clear Gemini Vision Status Banner -->
+              <div class="vision-status-banner" id="uploadGeminiBanner"></div>
+
+              <div class="dropzone" id="fileDropzone">
+                <input type="file" id="fileUploadInput" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.md,.txt" hidden />
+                <div class="dropzone-inner">
+                  <span class="dropzone-icon">☁️</span>
+                  <p><strong>Arrastra tus imágenes o archivos aquí</strong> o <button type="button" class="link-btn" id="browseFilesBtn">selecciona desde tu equipo</button></p>
+                  <span class="muted-xs">Soporta PNG, JPG, WEBP (con OCR inteligente), PDF, MD y TXT</span>
+                </div>
+              </div>
+
+              <!-- Live OCR / Gemini Vision Progress Banner -->
+              <div class="ocr-progress-box hidden" id="ocrProgressBox">
+                <div class="ocr-progress-top">
+                  <span id="ocrProgressLabel">Analizando imagen...</span>
+                  <strong id="ocrProgressPct">0%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="ocrProgressFill" style="width: 0%"></div>
+                </div>
+                <div class="ocr-action-row hidden" id="ocrActionRow"></div>
+              </div>
+
+              <div class="attachments-editor-list" id="editorAttachmentsList"></div>
+            </div>
+
+            <!-- Markdown Content Editor + Live Preview -->
+            <div class="card markdown-editor-card">
+              <div class="editor-toolbar">
+                <div class="md-tools">
+                  <button type="button" class="md-btn" data-md="h2" title="Subtítulo">H2</button>
+                  <button type="button" class="md-btn" data-md="h3" title="Subtítulo pequeño">H3</button>
+                  <button type="button" class="md-btn" data-md="bold" title="Negrita"><strong>B</strong></button>
+                  <button type="button" class="md-btn" data-md="italic" title="Cursiva"><em>I</em></button>
+                  <button type="button" class="md-btn" data-md="highlight" title="Resaltar texto">🖍️</button>
+                  <button type="button" class="md-btn" data-md="ul" title="Lista">• Lista</button>
+                  <button type="button" class="md-btn" data-md="check" title="Lista de tareas">☑ Check</button>
+                  <button type="button" class="md-btn" data-md="quote" title="Nota destacada">💡 Tip</button>
+                  <button type="button" class="md-btn" data-md="code" title="Bloque de código">&lt;/&gt;</button>
+                  <button type="button" class="md-btn" data-md="qa" title="Par Pregunta/Respuesta">❓ Q&amp;A</button>
+                </div>
+                <div class="editor-mode-tabs">
+                  <button type="button" class="mode-tab active" data-editor-mode="split">Dividido</button>
+                  <button type="button" class="mode-tab" data-editor-mode="write">Escribir</button>
+                  <button type="button" class="mode-tab" data-editor-mode="preview">Vista previa</button>
+                </div>
+              </div>
+
+              <div class="editor-panes mode-split" id="editorPanes">
+                <div class="editor-write-pane">
+                  <textarea
+                    id="noteContentInput"
+                    rows="16"
+                    placeholder="Escribe tus apuntes aquí o sube una foto arriba para transcribirla automáticamente...
+
+## Conceptos clave
+- **Término importante**: explicación clara y directa.
+- Usa ==texto resaltado== para remarcar fechas o fórmulas."
+                  ></textarea>
+                </div>
+                <div class="editor-preview-pane">
+                  <div class="preview-label">Vista previa en vivo</div>
+                  <div class="markdown-body" id="editorLivePreview"></div>
+                </div>
+              </div>
+              <div class="editor-statusbar">
+                <span id="editorWordCount">0 palabras · 1 min de lectura</span>
+                <span class="muted-xs">Tip: usa <code>**Término**: definición</code> para potenciar quizzes, juegos y caminos</span>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- VIEW 3: STUDY TOOLS -->
+        <section class="view" id="view-study">
+          <div class="view-hero">
+            <div>
+              <h1>Centro de estudio interactivo</h1>
+              <p class="subtitle">Aprende tus apuntes con rutas paso a paso, quizzes a medida, juegos arcade y audios estilo chisme.</p>
+            </div>
+            <div class="study-tabs" role="tablist">
+              <button class="study-tab" data-study-tab="studio">✨ Studio</button>
+              <button class="study-tab" data-study-tab="path">🗺️ Camino</button>
+              <button class="study-tab" data-study-tab="quizzes">📝 Quizzes</button>
+              <button class="study-tab" data-study-tab="games">🎮 Juegos</button>
+              <button class="study-tab" data-study-tab="audio">🎧 Audio-Chisme</button>
+              <button class="study-tab active" data-study-tab="flashcards">🃏 Flashcards</button>
+              <button class="study-tab" data-study-tab="pomodoro">⏱️ Pomodoro</button>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 0: NOTEBOOKLM-STYLE STUDIO (8 LEARNING FORMATS — Image 1) -->
+          <div class="study-panel" id="panel-studio">
+            <div class="card studio-hub-card">
+              <div class="studio-hub-top">
+                <div>
+                  <h2 style="margin:0 0 3px; font-size:1.18rem;">✨ Studio de Aprendizaje</h2>
+                  <p class="muted-sm">Elige cualquier apunte y transfórmalo al instante en 8 formatos visuales e interactivos.</p>
+                </div>
+                <select id="studioNoteSelect" class="select-sm" style="min-width:250px; max-width:340px;"></select>
+              </div>
+
+              <div class="studio-formats-grid">
+                <button type="button" class="studio-format-btn" data-studio-format="audio">
+                  <span class="sf-icon sf-audio">🎙️</span>
+                  <span class="sf-label">Resumen de audio</span>
+                </button>
+                <button type="button" class="studio-format-btn" data-studio-format="presentation">
+                  <span class="sf-icon sf-pres">🖥️</span>
+                  <span class="sf-label">Presentación</span>
+                </button>
+                <button type="button" class="studio-format-btn" data-studio-format="video">
+                  <span class="sf-icon sf-video">🎬</span>
+                  <span class="sf-label">Resumen de vídeo</span>
+                </button>
+                <button type="button" class="studio-format-btn" data-studio-format="mindmap">
+                  <span class="sf-icon sf-map">🕸️</span>
+                  <span class="sf-label">Mapa mental</span>
+                </button>
+                <button type="button" class="studio-format-btn" data-studio-format="report">
+                  <span class="sf-icon sf-report">📋</span>
+                  <span class="sf-label">Informes</span>
+                  <span class="sf-new-pill">¡Nuevo!</span>
+                </button>
+                <button type="button" class="studio-format-btn" data-studio-format="flashcards">
+                  <span class="sf-icon sf-cards">🃏</span>
+                  <span class="sf-label">Tarjetas didácticas</span>
+                </button>
+                <button type="button" class="studio-format-btn" data-studio-format="quiz">
+                  <span class="sf-icon sf-quiz">❓</span>
+                  <span class="sf-label">Cuestionario</span>
+                </button>
+                <button type="button" class="studio-format-btn" data-studio-format="infographic">
+                  <span class="sf-icon sf-info">📊</span>
+                  <span class="sf-label">Infografía</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card studio-output-stage hidden" id="studioOutputStage"></div>
+          </div>
+
+          <!-- SUB-TAB 1: DUOLINGO LEARNING PATH -->
+          <div class="study-panel" id="panel-path">
+            <div id="pathMainView">
+              <div class="card path-builder-bar">
+                <div class="path-builder-inputs">
+                  <div class="form-group">
+                    <label for="pathNoteSelect">Apunte para aprender paso a paso</label>
+                    <select id="pathNoteSelect"></select>
+                  </div>
+                  <div class="form-group" style="max-width:170px;">
+                    <label for="pathStepsCountSelect">Pasos del camino</label>
+                    <select id="pathStepsCountSelect">
+                      <option value="5" selected>5 pasos (Completo)</option>
+                      <option value="4">4 pasos (Equilibrado)</option>
+                      <option value="3">3 pasos (Rápido)</option>
+                    </select>
+                  </div>
+                  <button type="button" class="btn btn-primary" id="createPathBtn">🗺️ Crear / Reiniciar camino</button>
+                </div>
+                <div class="path-gamify-pills">
+                  <div class="gamify-pill xp">⚡ <span id="pathXpVal">0</span> XP</div>
+                  <div class="gamify-pill streak">🔥 Racha <span id="pathStreakVal">1</span></div>
+                </div>
+              </div>
+
+              <div class="saved-paths-row" id="savedPathsPills"></div>
+
+              <div class="card path-stage-card">
+                <div class="path-stage-header">
+                  <div>
+                    <h2 id="activePathTitle">Tu Camino de Aprendizaje</h2>
+                    <p class="muted-sm" id="activePathMeta"></p>
+                  </div>
+                  <div class="path-progress-wrap">
+                    <div class="progress-track">
+                      <div class="progress-fill" id="activePathProgressBar" style="width: 0%"></div>
+                    </div>
+                  </div>
+                </div>
+                <div id="duoPathCanvas"></div>
+              </div>
+            </div>
+
+            <!-- Interactive Path Lesson Runner -->
+            <div class="hidden" id="pathLessonRunner">
+              <div class="player-header">
+                <button class="btn btn-ghost btn-sm" id="exitPathLessonBtn">← Volver al camino</button>
+                <div class="player-title-wrap">
+                  <h2 id="pathLessonTitle">Paso</h2>
+                </div>
+                <div class="hearts-pill" id="pathHeartsDisplay">❤️❤️❤️</div>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="pathLessonProgressBar" style="width: 0%"></div>
+              </div>
+
+              <div class="card quiz-question-card" id="pathLessonStage"></div>
+
+              <div class="quiz-nav-footer" style="max-width:740px; margin: 12px auto 0;">
+                <button class="btn btn-primary hidden" id="pathLessonNextBtn">Continuar →</button>
+              </div>
+
+              <div class="card completion-card hidden" id="pathLessonDoneCard">
+                <div class="completion-emoji" id="pathDoneEmoji">🎉</div>
+                <h2 id="pathDoneHeadline">¡Paso superado!</h2>
+                <p class="quiz-final-score" id="pathDoneSummary"></p>
+                <div class="empty-actions">
+                  <button class="btn btn-secondary" id="pathRetryStepBtn">🔄 Repetir paso</button>
+                  <button class="btn btn-primary" id="pathDoneBackBtn">Continuar en el camino</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: QUIZZES (MULTI-TYPE + AUTO-GENERATOR) -->
+          <div class="study-panel" id="panel-quizzes">
+            <div id="quizzesOverview">
+              <div class="panel-actions-bar">
+                <div class="panel-filter-group">
+                  <select id="quizSubjectFilter" class="select-sm"></select>
+                </div>
+                <div class="panel-btn-group">
+                  <button class="btn btn-primary" id="autoGenQuizBtn">✨ Generar quiz desde apunte</button>
+                  <button class="btn btn-secondary" id="newQuizBtn">＋ Crear manual</button>
+                </div>
+              </div>
+              <div class="decks-grid" id="quizzesGrid"></div>
+            </div>
+
+            <!-- Active Multi-Type Quiz Player -->
+            <div class="hidden" id="quizPlayer">
+              <div class="player-header">
+                <button class="btn btn-ghost btn-sm" id="exitQuizPlayerBtn">← Volver a quizzes</button>
+                <div class="player-title-wrap">
+                  <h2 id="quizPlayerTitle">Quiz</h2>
+                  <span class="muted-sm" id="quizPlayerProgressText">Pregunta 1 de 5</span>
+                </div>
+                <div class="quiz-score-pill" id="quizLiveScore">Aciertos: 0</div>
+              </div>
+
+              <div class="progress-track">
+                <div class="progress-fill" id="quizProgressBar" style="width: 0%"></div>
+              </div>
+
+              <div class="card quiz-question-card" id="quizQuestionCard">
+                <div id="quizDynamicQuestionHost"></div>
+                <div class="quiz-nav-footer">
+                  <button class="btn btn-primary hidden" id="quizNextQuestionBtn">Siguiente pregunta →</button>
+                </div>
+              </div>
+
+              <div class="card completion-card hidden" id="quizResultCard">
+                <div class="completion-emoji" id="quizResultEmoji">🏆</div>
+                <h2 id="quizResultHeadline">¡Resultado del quiz!</h2>
+                <p class="quiz-final-score" id="quizFinalScoreText"></p>
+                <div class="quiz-review-list" id="quizReviewList"></div>
+                <div class="empty-actions">
+                  <button class="btn btn-secondary" id="quizRetryBtn">🔄 Reintentar</button>
+                  <button class="btn btn-primary" id="quizFinishBackBtn">Volver a quizzes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: STUDY ARCADE GAMES -->
+          <div class="study-panel" id="panel-games">
+            <div id="gamesLobby">
+              <div class="card games-picker-bar">
+                <div class="form-group" style="flex:1; min-width:240px;">
+                  <label for="gameNoteSelect">Elige el apunte con el que quieres jugar</label>
+                  <select id="gameNoteSelect"></select>
+                </div>
+              </div>
+
+              <div class="games-grid">
+                <div class="game-mode-card grad-violet">
+                  <div class="game-card-icon">⚡</div>
+                  <h3>Relámpago de Parejas</h3>
+                  <p>Conecta cada concepto con su definición lo más rápido posible para multiplicar combos.</p>
+                  <div class="game-best-badge" id="bestScoreMemory">Sin récord aún</div>
+                  <button class="btn btn-primary btn-block" data-launch-game="memory">▶ Jugar Parejas</button>
+                </div>
+
+                <div class="game-mode-card grad-amber">
+                  <div class="game-card-icon">🔥</div>
+                  <h3>Trivia Contrarreloj</h3>
+                  <p>15 segundos por pregunta, 3 vidas y rachas encendidas con los conceptos de tu apunte.</p>
+                  <div class="game-best-badge" id="bestScoreRush">Sin récord aún</div>
+                  <button class="btn btn-primary btn-block" data-launch-game="rush">▶ Jugar Contrarreloj</button>
+                </div>
+
+                <div class="game-mode-card grad-emerald">
+                  <div class="game-card-icon">🔤</div>
+                  <h3>Descifra el Concepto</h3>
+                  <p>Lee la pista de tus apuntes y adivina letra por letra el término oculto antes de quedarte sin intentos.</p>
+                  <div class="game-best-badge" id="bestScoreScramble">Sin récord aún</div>
+                  <button class="btn btn-primary btn-block" data-launch-game="scramble">▶ Jugar Descifra</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hidden" id="gameArena">
+              <div class="player-header">
+                <button class="btn btn-ghost btn-sm" id="exitGameArenaBtn">← Volver a juegos</button>
+                <div class="player-title-wrap">
+                  <h2 id="gameArenaTitle">Juego</h2>
+                  <span class="muted-sm" id="gameArenaNoteName"></span>
+                </div>
+                <div></div>
+              </div>
+              <div id="gameArenaStage"></div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 4: AUDIO-CHISME / DYNAMIC STORY STUDIO -->
+          <div class="study-panel" id="panel-audio">
+            <div class="card audio-studio-creator">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="audioNoteSelect">Elige el apunte para narrar</label>
+                  <select id="audioNoteSelect"></select>
+                </div>
+                <div class="form-group">
+                  <label>Estilo del audio</label>
+                  <div class="audio-style-pills">
+                    <label class="style-pill">
+                      <input type="radio" name="audioStyleRadio" value="chisme" checked />
+                      <span>☕ Modo Chisme</span>
+                    </label>
+                    <label class="style-pill">
+                      <input type="radio" name="audioStyleRadio" value="historia" />
+                      <span>🎬 Historia</span>
+                    </label>
+                    <label class="style-pill">
+                      <input type="radio" name="audioStyleRadio" value="podcast" />
+                      <span>🎙️ Podcast 2 voces</span>
+                    </label>
+                    <label class="style-pill">
+                      <input type="radio" name="audioStyleRadio" value="express" />
+                      <span>⚡ Express</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+                <button type="button" class="btn btn-primary" id="generateAudioBtn">✨ Crear Audio-Historia</button>
+              </div>
+            </div>
+
+            <div class="saved-audios-bar" id="savedAudiosList"></div>
+
+            <div class="card audio-player-card hidden" id="audioPlayerCard">
+              <div class="audio-hero-banner">
+                <div class="audio-hero-info">
+                  <span class="subject-pill" id="audioNowStyleBadge">☕ Modo Chisme</span>
+                  <h2 id="audioNowTitle">Título del audio</h2>
+                  <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <span class="audio-seg-counter" id="audioSegmentCounter">Parte 1</span>
+                    <span class="audio-seg-counter" id="audioEngineStatus">🔊 Audio MP3 listo</span>
+                  </div>
+                </div>
+                <div class="audio-waveform" id="audioWaveform" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="progress-track" style="margin: 14px 0;">
+                <div class="progress-fill" id="audioProgressFill" style="width: 0%"></div>
+              </div>
+
+              <div class="audio-controls-bar">
+                <div class="audio-transport">
+                  <button type="button" class="btn btn-secondary btn-sm" id="audioPrevSegBtn">⏮</button>
+                  <button type="button" class="btn btn-primary" id="audioPlayPauseBtn">▶ Reproducir</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="audioNextSegBtn">⏭</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="audioStopBtn">⏹ Detener</button>
+                </div>
+                <div class="audio-tuning">
+                  <select id="audioSpeedSelect" class="select-sm" title="Velocidad">
+                    <option value="0.85">0.85x</option>
+                    <option value="1" selected>1.0x</option>
+                    <option value="1.15">1.15x</option>
+                    <option value="1.3">1.3x</option>
+                    <option value="1.5">1.5x</option>
+                  </select>
+                  <select id="audioVoiceSelect" class="select-sm" title="Voz en español" style="max-width:215px;"></select>
+                  <button type="button" class="btn btn-secondary btn-sm" id="audioDownloadMp3Btn">⬇ Audio</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="audioDownloadScriptBtn">📄 Guion</button>
+                </div>
+              </div>
+
+              <p class="muted-xs" style="margin: 10px 0 8px;">Haz clic en cualquier bloque del guion para saltar directamente a esa parte:</p>
+              <div class="audio-transcript-list" id="audioTranscriptList"></div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 5: FLASHCARDS -->
+          <div class="study-panel active" id="panel-flashcards">
+            <div id="flashcardsOverview">
+              <div class="panel-actions-bar">
+                <div class="panel-filter-group">
+                  <select id="fcSubjectFilter" class="select-sm"></select>
+                </div>
+                <div class="panel-btn-group">
+                  <button class="btn btn-secondary" id="autoGenDeckBtn">✨ Generar desde apunte</button>
+                  <button class="btn btn-primary" id="newDeckBtn">＋ Nuevo mazo</button>
+                </div>
+              </div>
+              <div class="decks-grid" id="decksGrid"></div>
+            </div>
+
+            <div class="hidden" id="flashcardsPlayer">
+              <div class="player-header">
+                <button class="btn btn-ghost btn-sm" id="exitFcPlayerBtn">← Volver a mazos</button>
+                <div class="player-title-wrap">
+                  <h2 id="fcPlayerDeckTitle">Mazo</h2>
+                  <span class="muted-sm" id="fcPlayerProgressText">1 / 5</span>
+                </div>
+                <div class="player-controls-top">
+                  <label class="toggle-chip">
+                    <input type="checkbox" id="fcOnlyReviewToggle" />
+                    <span>Solo pendientes</span>
+                  </label>
+                  <button class="btn btn-secondary btn-sm" id="fcShuffleBtn">🔀 Mezclar</button>
+                </div>
+              </div>
+
+              <div class="progress-track">
+                <div class="progress-fill" id="fcProgressBar" style="width: 0%"></div>
+              </div>
+
+              <div class="flashcard-stage" id="flashcardStage">
+                <div class="flashcard-3d" id="flashcardCard" tabindex="0" role="button" aria-label="Voltear tarjeta">
+                  <div class="flashcard-face flashcard-front">
+                    <span class="fc-side-tag">Pregunta / Concepto</span>
+                    <div class="fc-content" id="fcFrontText"></div>
+                    <span class="fc-hint">Haz clic o pulsa <kbd>Espacio</kbd> para ver la respuesta</span>
+                  </div>
+                  <div class="flashcard-face flashcard-back">
+                    <span class="fc-side-tag">Respuesta</span>
+                    <div class="fc-content" id="fcBackText"></div>
+                    <span class="fc-status-pill" id="fcMasteryStatus"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fc-actions-bar" id="fcActionsBar">
+                <button class="btn btn-ghost" id="fcPrevBtn">← Anterior</button>
+                <div class="fc-rating-btns">
+                  <button class="btn btn-warn" id="fcNeedReviewBtn">🔁 Repasar (<kbd>1</kbd>)</button>
+                  <button class="btn btn-success" id="fcMasteredBtn">✅ Dominada (<kbd>2</kbd>)</button>
+                </div>
+                <button class="btn btn-ghost" id="fcNextBtn">Siguiente →</button>
+              </div>
+
+              <div class="card completion-card hidden" id="fcCompletionCard">
+                <div class="completion-emoji">🎉</div>
+                <h2>¡Sesión completada!</h2>
+                <p id="fcCompletionSummary"></p>
+                <div class="empty-actions">
+                  <button class="btn btn-secondary" id="fcRestartBtn">Repasar de nuevo</button>
+                  <button class="btn btn-primary" id="fcDoneBackBtn">Volver a mis mazos</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 6: POMODORO -->
+          <div class="study-panel" id="panel-pomodoro">
+            <div class="pomodoro-grid">
+              <div class="card pomodoro-card">
+                <div class="pomo-modes">
+                  <button class="pomo-mode-btn active" data-pomo-mode="focus">🎯 Enfoque</button>
+                  <button class="pomo-mode-btn" data-pomo-mode="short">☕ Descanso corto</button>
+                  <button class="pomo-mode-btn" data-pomo-mode="long">🌿 Descanso largo</button>
+                </div>
+
+                <div class="pomo-ring-wrap">
+                  <svg class="pomo-ring" viewBox="0 0 220 220">
+                    <circle class="pomo-ring-bg" cx="110" cy="110" r="98" />
+                    <circle class="pomo-ring-progress" id="pomoRingProgress" cx="110" cy="110" r="98" />
+                  </svg>
+                  <div class="pomo-time-display">
+                    <span id="pomoClock">25:00</span>
+                    <small id="pomoModeLabel">Tiempo de enfoque</small>
+                  </div>
+                </div>
+
+                <div class="pomo-controls">
+                  <button class="btn btn-primary btn-lg" id="pomoStartPauseBtn">▶ Iniciar</button>
+                  <button class="btn btn-secondary btn-lg" id="pomoResetBtn">↺ Reiniciar</button>
+                </div>
+
+                <div class="pomo-custom-row">
+                  <label>Enfoque (min)
+                    <input type="number" id="pomoFocusMin" min="1" max="120" value="25" />
+                  </label>
+                  <label>Corto (min)
+                    <input type="number" id="pomoShortMin" min="1" max="30" value="5" />
+                  </label>
+                  <label>Largo (min)
+                    <input type="number" id="pomoLongMin" min="5" max="60" value="15" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="card pomo-stats-card">
+                <h3>📊 Tu progreso de estudio</h3>
+                <div class="study-summary-grid" id="studySummaryGrid"></div>
+
+                <div class="pomo-task-section">
+                  <h4>Meta de esta sesión</h4>
+                  <input type="text" id="pomoSessionGoal" placeholder="Ej. Repasar derivadas y completar 10 flashcards" />
+                </div>
+
+                <div class="pomo-tip-box">
+                  <strong>💡 Método Pomodoro</strong>
+                  <p>Estudia con concentración total durante 25 minutos, descansa 5 minutos y después de 4 bloques toma un descanso largo de 15 minutos. El temporizador sigue activo arriba aunque cambies a leer tus apuntes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: TUTOR GEMINI CHAT -->
+        <section class="view" id="view-chat">
+          <div class="chat-shell card">
+            <div class="chat-topbar">
+              <div class="chat-topbar-left">
+                <div class="chat-avatar-badge">✨</div>
+                <div>
+                  <h2 style="margin:0; font-size:1.12rem;">Tutor Gemini</h2>
+                  <p class="muted-xs" style="margin:0;">Pregunta cualquier tema, adjunta fotos o pídele un quiz interactivo</p>
+                </div>
+              </div>
+              <div class="chat-topbar-right">
+                <select id="chatNoteSelect" class="select-sm" style="max-width:250px;" title="Contexto de apunte"></select>
+                <button type="button" class="btn btn-secondary btn-sm" id="chatGeminiStatusBtn">🔑 Conectar Gemini IA</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="chatClearBtn" title="Limpiar conversación">🗑️</button>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessagesList"></div>
+
+            <div class="chat-suggestions">
+              <button type="button" class="chip" data-chat-prompt="Explícame este tema de forma súper sencilla y con ejemplos del día a día">💡 Explicar fácil</button>
+              <button type="button" class="chip" data-chat-prompt="Hazme un quiz de 5 preguntas variadas sobre este tema" data-chat-force-quiz="1">📝 Crear Quiz (5)</button>
+              <button type="button" class="chip" data-chat-prompt="Hazme un quiz de 6 preguntas con unir con líneas, completar y argumentar" data-chat-force-quiz="1">🔗 Quiz con unir y completar</button>
+              <button type="button" class="chip" data-chat-prompt="Cuéntame los puntos clave de este tema como si fuera un chisme entretenido">☕ Explicar como chisme</button>
+            </div>
+
+            <div class="chat-composer-wrap">
+              <div class="chat-img-preview hidden" id="chatImagePreviewChip">
+                <span>🖼️ <strong id="chatImagePreviewName"></strong></span>
+                <button type="button" class="icon-btn" id="chatRemoveImgBtn" title="Quitar imagen">✕</button>
+              </div>
+              <div class="chat-composer">
+                <input type="file" id="chatImageInput" accept=".png,.jpg,.jpeg,.webp" hidden />
+                <button type="button" class="btn btn-secondary btn-sm" id="chatAttachImgBtn" title="Enviar foto de apuntes o ejercicio">📸</button>
+                <textarea id="chatTextInput" rows="1" placeholder="Escríbele a Gemini: 'Explícame las leyes de Newton' o 'Hazme un quiz de 6 preguntas'..."></textarea>
+                <button type="button" class="btn btn-secondary btn-sm" id="chatQuickQuizBtn" title="Generar quiz directo">📝 Quiz</button>
+                <button type="button" class="btn btn-primary btn-sm" id="chatSendBtn">Enviar ➤</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: NOTE READER -->
+  <div class="modal-overlay hidden" id="noteReaderModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="modal modal-xl">
+      <div class="reader-cover-bar" id="readerCoverBar"></div>
+      <div class="modal-header reader-header">
+        <div class="reader-meta-top">
+          <span class="subject-pill" id="readerSubjectPill"></span>
+          <span class="folder-pill hidden" id="readerFolderPill"></span>
+          <span class="muted-xs" id="readerDateInfo"></span>
+        </div>
+        <div class="reader-header-actions">
+          <button class="icon-btn" id="readerFavBtn" title="Marcar favorito">☆</button>
+          <button class="btn btn-secondary btn-sm" id="readerPrintBtn" title="Imprimir o guardar PDF">🖨️ Imprimir</button>
+          <button class="btn btn-secondary btn-sm" id="readerEditBtn">✏️ Editar</button>
+          <button class="icon-btn danger" id="readerDeleteBtn" title="Eliminar apunte">🗑️</button>
+          <button class="icon-btn" data-close-modal="noteReaderModal" aria-label="Cerrar">✕</button>
+        </div>
+      </div>
+
+      <!-- Quick Study Launcher Bar inside Reader -->
+      <div class="reader-study-bar">
+        <span class="muted-xs" style="font-weight:700;">Estudiar este apunte:</span>
+        <button class="btn btn-primary btn-sm" id="readerStudioBtn">✨ Studio (8 formatos)</button>
+        <button class="btn btn-secondary btn-sm" id="readerChatBtn">💬 Preguntar a Gemini</button>
+        <button class="btn btn-secondary btn-sm" id="readerPathBtn">🗺️ Camino</button>
+        <button class="btn btn-secondary btn-sm" id="readerAutoQuizBtn">📝 Crear Quiz</button>
+        <button class="btn btn-secondary btn-sm" id="readerPlayGameBtn">🎮 Jugar</button>
+        <button class="btn btn-secondary btn-sm" id="readerAudioBtn">🎧 Audio</button>
+        <button class="btn btn-secondary btn-sm" id="readerStudyFcBtn">🃏 Flashcards</button>
+      </div>
+
+      <div class="modal-body reader-body">
+        <h1 class="reader-title" id="readerTitle"></h1>
+        <p class="reader-summary" id="readerSummary"></p>
+        <div class="reader-tags" id="readerTags"></div>
+
+        <div class="reader-attachments hidden" id="readerAttachmentsSection">
+          <h4>📎 Archivos adjuntos</h4>
+          <div class="reader-attachments-grid" id="readerAttachmentsGrid"></div>
+        </div>
+
+        <article class="markdown-body reader-content" id="readerMarkdownBody"></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOMIZABLE AUTO-QUIZ GENERATOR -->
+  <div class="modal-overlay hidden" id="autoQuizModal" role="dialog" aria-modal="true">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h3>✨ Generar Quiz automático desde apunte</h3>
+        <button class="icon-btn" data-close-modal="autoQuizModal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="autoQuizForm" class="modal-body">
+        <div class="form-group">
+          <label for="autoQuizNoteSelect">Apunte base</label>
+          <select id="autoQuizNoteSelect" required></select>
+        </div>
+
+        <div class="form-grid" style="margin-top:12px;">
+          <div class="form-group">
+            <label for="autoQuizCountInput">Cantidad de preguntas: <strong id="autoQuizCountVal">6</strong></label>
+            <input type="range" id="autoQuizCountInput" min="3" max="15" value="6" />
+          </div>
+          <div class="form-group">
+            <label for="autoQuizDifficulty">Nivel de dificultad</label>
+            <select id="autoQuizDifficulty">
+              <option value="easy">Básico</option>
+              <option value="medium" selected>Intermedio</option>
+              <option value="hard">Reto / Examen</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label>Tipos de preguntas a incluir (elige los que quieras):</label>
+          <div class="qtype-checkbox-grid">
+            <label class="toggle-chip"><input type="checkbox" name="autoQuizType" value="single" checked /><span>🔘 Selección única</span></label>
+            <label class="toggle-chip"><input type="checkbox" name="autoQuizType" value="multi" checked /><span>☑️ Selección múltiple</span></label>
+            <label class="toggle-chip"><input type="checkbox" name="autoQuizType" value="match" checked /><span>🔗 Unir con líneas</span></label>
+            <label class="toggle-chip"><input type="checkbox" name="autoQuizType" value="fill" checked /><span>✏️ Completar</span></label>
+            <label class="toggle-chip"><input type="checkbox" name="autoQuizType" value="tf" checked /><span>⚖️ Verdadero / Falso</span></label>
+            <label class="toggle-chip"><input type="checkbox" name="autoQuizType" value="open" checked /><span>💬 Argumentar</span></label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="autoQuizModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="confirmAutoQuizBtn">✨ Generar y empezar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LIGHTBOX / FILE PREVIEW -->
+  <div class="modal-overlay hidden" id="filePreviewModal" role="dialog" aria-modal="true">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <h3 id="filePreviewTitle">Archivo</h3>
+        <div class="modal-header-right">
+          <a class="btn btn-secondary btn-sm" id="filePreviewDownload" download>⬇ Descargar</a>
+          <button class="icon-btn" data-close-modal="filePreviewModal" aria-label="Cerrar">✕</button>
+        </div>
+      </div>
+      <div class="modal-body file-preview-body" id="filePreviewContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: DECK EDITOR (FLASHCARDS) -->
+  <div class="modal-overlay hidden" id="deckEditorModal" role="dialog" aria-modal="true">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="deckModalTitle">Nuevo mazo de flashcards</h3>
+        <button class="icon-btn" data-close-modal="deckEditorModal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="deckEditorForm" class="modal-body">
+        <input type="hidden" id="editingDeckId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="deckTitleInput">Nombre del mazo *</label>
+            <input type="text" id="deckTitleInput" placeholder="Ej. Orgánulos celulares" required />
+          </div>
+          <div class="form-group">
+            <label for="deckSubjectSelect">Materia</label>
+            <select id="deckSubjectSelect"></select>
+          </div>
+        </div>
+
+        <div class="cards-editor-header">
+          <h4>Tarjetas (<span id="deckCardsCount">0</span>)</h4>
+          <button type="button" class="btn btn-secondary btn-sm" id="addCardRowBtn">＋ Añadir tarjeta</button>
+        </div>
+        <div class="cards-editor-list" id="deckCardsList"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="deckEditorModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar mazo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AUTO-GENERATE FLASHCARDS FROM NOTE -->
+  <div class="modal-overlay hidden" id="autoGenModal" role="dialog" aria-modal="true">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h3>✨ Generar flashcards desde un apunte</h3>
+        <button class="icon-btn" data-close-modal="autoGenModal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-sm">Selecciona un apunte y extraeremos automáticamente conceptos clave (líneas con <code>Pregunta :: Respuesta</code>, <code>**Término**: definición</code> o subtítulos).</p>
+        <div class="form-group">
+          <label for="autoGenNoteSelect">Elige un apunte</label>
+          <select id="autoGenNoteSelect"></select>
+        </div>
+        <div id="autoGenPreviewInfo" class="auto-gen-info"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="autoGenModal">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="confirmAutoGenBtn">✨ Crear mazo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MANUAL QUIZ EDITOR -->
+  <div class="modal-overlay hidden" id="quizEditorModal" role="dialog" aria-modal="true">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="quizModalTitle">Crear nuevo quiz</h3>
+        <button class="icon-btn" data-close-modal="quizEditorModal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="quizEditorForm" class="modal-body">
+        <input type="hidden" id="editingQuizId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="quizTitleInput">Título del quiz *</label>
+            <input type="text" id="quizTitleInput" placeholder="Ej. Repaso de Revolución Industrial" required />
+          </div>
+          <div class="form-group">
+            <label for="quizSubjectSelect">Materia</label>
+            <select id="quizSubjectSelect"></select>
+          </div>
+        </div>
+
+        <div class="cards-editor-header">
+          <h4>Preguntas (<span id="quizQuestionsCount">0</span>)</h4>
+          <button type="button" class="btn btn-secondary btn-sm" id="addQuizQuestionBtn">＋ Añadir pregunta</button>
+        </div>
+        <div class="cards-editor-list" id="quizQuestionsEditorList"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="quizEditorModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar quiz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: QUICK ADD SUBJECT / FOLDER -->
+  <div class="modal-overlay hidden" id="quickEntityModal" role="dialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="quickEntityTitle">Nueva materia</h3>
+        <button class="icon-btn" data-close-modal="quickEntityModal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="quickEntityForm" class="modal-body">
+        <input type="hidden" id="quickEntityType" />
+        <div class="form-group">
+          <label for="quickEntityName">Nombre *</label>
+          <input type="text" id="quickEntityName" placeholder="Ej. Química" required />
+        </div>
+        <div class="form-group" id="quickEntityColorGroup">
+          <label>Color</label>
+          <div class="color-picker-row" id="quickEntityColors"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="quickEntityModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Crear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AI SETTINGS (BEST GEMINI INTEGRATION) -->
+  <div class="modal-overlay hidden" id="aiSettingsModal" role="dialog" aria-modal="true">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h3>✨ Configurar Gemini IA</h3>
+        <button class="icon-btn" data-close-modal="aiSettingsModal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="aiSettingsForm" class="modal-body">
+        <div class="auto-gen-info" style="margin-top:0; margin-bottom:14px;">
+          <strong>🚀 Potencia total con la mejor versión de Gemini:</strong><br>
+          Transcribe fotos y letra a mano con visión avanzada, crea quizzes multi-tipo inteligentes, chatea sobre cualquier tema y activa voces expresivas de Gemini TTS.<br><br>
+          Consigue tu clave gratuita en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer"><strong>Google AI Studio (aistudio.google.com/apikey)</strong></a>. Se guarda únicamente en tu navegador.
+        </div>
+        <div class="form-group">
+          <label for="geminiApiKeyInput">Gemini API Key</label>
+          <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." autocomplete="off" />
+        </div>
+        <div class="form-group" style="margin-top:12px;">
+          <label for="geminiModelSelect">Versión de Gemini</label>
+          <select id="geminiModelSelect">
+            <option value="auto">✨ Automático — Mejor Gemini disponible (Recomendado)</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash (Última generación rápida + razonamiento)</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Máxima precisión académica)</option>
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Rápido y equilibrado)</option>
+          </select>
+        </div>
+        <div style="margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="testGeminiBtn">🔌 Probar conexión y detectar modelos</button>
+          <span class="muted-xs" id="aiTestResult"></span>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="clearApiKeyBtn">Usar solo local</button>
+          <button type="submit" class="btn btn-primary">Guardar Gemini IA</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BACKUP / DATA MANAGEMENT -->
+  <div class="modal-overlay hidden" id="backupModal" role="dialog" aria-modal="true">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h3>💾 Copia de seguridad personal</h3>
+        <button class="icon-btn" data-close-modal="backupModal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body backup-body">
+        <p class="muted-sm">Todos tus apuntes, carpetas, caminos, audios, flashcards y quizzes se guardan automáticamente en tu navegador. Puedes exportar un archivo JSON para respaldarlos.</p>
+        <div class="backup-actions-grid">
+          <button class="btn btn-primary" id="exportDataBtn">⬇ Exportar respaldo (.json)</button>
+          <label class="btn btn-secondary file-btn-label">
+            ⬆ Importar respaldo (.json)
+            <input type="file" id="importDataInput" accept=".json" hidden />
+          </label>
+        </div>
+        <hr class="divider" />
+        <div class="danger-zone">
+          <div>
+            <strong>Restaurar datos de ejemplo</strong>
+            <p class="muted-xs">Vuelve a cargar los apuntes y mazos de ejemplo.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="restoreSeedBtn">Restaurar ejemplos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SOURCE IMPORTER (URL / YOUTUBE / TEXTBOOK / COPIED TEXT / DRIVE) -->
+  <div class="modal-overlay hidden" id="sourceImportModal" role="dialog" aria-modal="true">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h3 id="sourceImportModalTitle">Importar fuente</h3>
+        <button class="icon-btn" data-close-modal="sourceImportModal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="sourceImportForm" class="modal-body">
+        <input type="hidden" id="sourceImportKind" value="url" />
+
+        <div id="srcFieldUrl" class="form-group">
+          <label for="srcUrlInput">Enlace web, YouTube o Google Drive público *</label>
+          <input type="text" id="srcUrlInput" placeholder="https://es.wikipedia.org/wiki/... o https://youtu.be/..." />
+        </div>
+
+        <div id="srcFieldBook" class="hidden">
+          <div class="form-group">
+            <label for="srcBookTitleInput">Título del libro de texto *</label>
+            <input type="text" id="srcBookTitleInput" placeholder="Ej. Biología de Campbell, Física Universitaria Sears..." />
+          </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label for="srcBookChapterInput">Capítulo o tema específico</label>
+            <input type="text" id="srcBookChapterInput" placeholder="Ej. Capítulo 8: Metabolismo celular y enzimas" />
+          </div>
+        </div>
+
+        <div id="srcFieldPaste" class="hidden">
+          <div class="form-group">
+            <label for="srcPasteTitleInput">Título (opcional)</label>
+            <input type="text" id="srcPasteTitleInput" placeholder="Ej. Apuntes clase de Historia" />
+          </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label for="srcPasteTextInput">Pega tu texto aquí *</label>
+            <textarea id="srcPasteTextInput" rows="7" placeholder="Pega cualquier texto copiado de clase, PDF o artículo y lo organizaremos automáticamente..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="sourceImportModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="sourceImportSubmitBtn">✨ Importar a mis apuntes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MOBILE NATIVE-STYLE BOTTOM NAV BAR -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Navegación móvil">
+    <button type="button" class="mob-nav-btn active" data-nav="feed">
+      <span>📚</span><small>Apuntes</small>
+    </button>
+    <button type="button" class="mob-nav-btn" data-nav="study" data-study-tab="studio">
+      <span>✨</span><small>Studio</small>
+    </button>
+    <button type="button" class="mob-nav-btn mob-nav-create" data-nav="create">
+      <span>＋</span><small>Crear</small>
+    </button>
+    <button type="button" class="mob-nav-btn" data-nav="chat">
+      <span>💬</span><small>Tutor IA</small>
+    </button>
+    <button type="button" class="mob-nav-btn" data-nav="study" data-study-tab="path">
+      <span>🗺️</span><small>Camino</small>
+    </button>
+  </nav>
+
+  <!-- MODAL: INSTALL PWA APP GUIDE -->
+  <div class="modal-overlay hidden" id="installAppModal" role="dialog" aria-modal="true">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h3>📲 Instalar KnowSpace como App</h3>
+        <button class="icon-btn" data-close-modal="installAppModal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-sm" style="margin-bottom:14px;">KnowSpace es una <strong>App Web Progresiva (PWA)</strong>: funciona en pantalla completa sin barra del navegador, con su propio ícono, soporte sin conexión y <strong>actualizaciones automáticas</strong>.</p>
+        <div class="install-steps-list">
+          <div class="install-step-box" style="border-color: var(--primary); background: var(--primary-soft);">
+            <strong>📦 App Android Independiente (.apk desde GitHub)</strong>
+            <p class="muted-xs" style="margin-bottom:8px;">Descarga la aplicación Android real aparte del navegador con actualizaciones automáticas desde GitHub Releases.</p>
+            <a href="descargar.html" class="btn btn-primary btn-sm">🤖 Ir a página de descarga (.apk)</a>
+          </div>
+          <div class="install-step-box">
+            <strong>🤖 Android (Chrome / Edge — PWA)</strong>
+            <p class="muted-xs">Toca el menú <code>⋮</code> arriba a la derecha → <strong>"Instalar aplicación"</strong> o <strong>"Añadir a pantalla de inicio"</strong>.</p>
+          </div>
+          <div class="install-step-box">
+            <strong>🍎 iPhone / iPad (Safari)</strong>
+            <p class="muted-xs">Toca el botón <strong>Compartir (⬆️)</strong> abajo → desliza y elige <strong>"Añadir a pantalla de inicio"</strong>.</p>
+          </div>
+          <div class="install-step-box">
+            <strong>💻 Windows / Mac (Chrome / Edge)</strong>
+            <p class="muted-xs">Haz clic en el ícono de <strong>Instalar (⊕)</strong> en el lado derecho de la barra de direcciones.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-close-modal="installAppModal">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Scripts (standard defer so file:// and http:// both work effortlessly) -->
+  <script defer src="js/markdown.js"></script>
+  <script defer src="js/seed.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/ai-studio.js"></script>
+  <script defer src="js/studio-formats.js"></script>
+  <script defer src="js/study-extras.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
