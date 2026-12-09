@@ -1,0 +1,58 @@
+name: Deploy KnowSpace Web to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare clean public web bundle & version metadata
+        env:
+          APP_VERSION: "1.0.${{ github.run_number }}"
+          GITHUB_REPOSITORY: "${{ github.repository }}"
+        run: |
+          mkdir -p _site
+          cp index.html descargar.html manifest.webmanifest sw.js _site/
+          cp -r css js icons _site/
+          SHORT_SHA="${GITHUB_SHA::8}"
+          sed -i "s/const CACHE_VERSION = \"[^\"]*\"/const CACHE_VERSION = \"knowspace-${SHORT_SHA}\"/" _site/sw.js
+          cat > _site/version.json <<EOF
+          {
+            "version": "${APP_VERSION}",
+            "repo": "${GITHUB_REPOSITORY}",
+            "apkName": "KnowSpace-Android.apk",
+            "isNativeBundle": false
+          }
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
